@@ -17,7 +17,7 @@ import com.example.discipline.features.workSession.WorkSession
 fun NavGraph(navController: NavHostController) {
     NavHost(
         navController = navController,
-        startDestination = Screen.Dashboard.route
+        startDestination = Screen.Login.route
     ) {
         composable(Screen.Dashboard.route) {
             Dashboard()

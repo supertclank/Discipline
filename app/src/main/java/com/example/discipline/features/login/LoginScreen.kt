@@ -23,7 +23,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.discipline.features.login.states.LoginEffect
 import com.example.discipline.features.login.uiFeatures.EmailTextField
 import com.example.discipline.features.login.uiFeatures.ForgotPasswordButton
 import com.example.discipline.features.login.uiFeatures.PasswordTextField
@@ -31,10 +30,17 @@ import com.example.discipline.features.login.uiFeatures.RegisterButton
 import com.example.discipline.features.login.uiFeatures.SubmitLoginButton
 
 @Composable
-fun LoginScreen(viewModel: LoginViewModel) {
+fun LoginScreen(
+    viewModel: LoginViewModel,
+    onNavigateToRegister: () -> Unit = {},
+    onNavigateToForgotPassword: () -> Unit = {},
+    onNavigateToDashboard: () -> Unit = {}
+) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var isLoading by remember { mutableStateOf(false) }
+
+
 
     Box(
         modifier = Modifier
@@ -81,7 +87,7 @@ fun LoginScreen(viewModel: LoginViewModel) {
             )
 
             ForgotPasswordButton(
-                onClick = { LoginEffect.NavigateToForgotPassword },
+                onClick = onNavigateToForgotPassword,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp)
@@ -102,7 +108,7 @@ fun LoginScreen(viewModel: LoginViewModel) {
             Spacer(modifier = Modifier.height(4.dp))
 
             RegisterButton(
-                onClick = { /* TODO: Navigate to Register */ },
+                onClick = onNavigateToRegister,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp)

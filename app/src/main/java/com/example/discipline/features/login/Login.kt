@@ -8,6 +8,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 @Composable
 fun Login(
     viewModel: LoginViewModel = viewModel(),
+    onNavigateToRegister: () -> Unit = {},
+    onNavigateToForgotPassword: () -> Unit = {},
+    onNavigateToDashboard: () -> Unit = {}
 ) {
-    LoginScreen(viewModel)
+    LoginScreen(
+        viewModel = viewModel,
+        onNavigateToRegister = { onNavigateToRegister },
+        onNavigateToForgotPassword = { onNavigateToForgotPassword },
+        onNavigateToDashboard = { onNavigateToDashboard }
+    )
 }

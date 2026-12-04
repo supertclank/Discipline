@@ -10,7 +10,6 @@ private fun setUser() {
         "firstName" to "",
         "lastName" to "",
         "email" to "",
-        "password" to "",
         "isActive" to true,
         "createdAt" to Timestamp.now(),
         "updatedAt" to Timestamp.now()

@@ -16,6 +16,6 @@ fun ForgotPasswordButton(
         enabled = enabled,
         modifier = modifier
     ) {
-        Text("Forgot Password")
+        Text("Reset Password")
     }
 }
